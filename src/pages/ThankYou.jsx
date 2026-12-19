@@ -1,20 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./ThankYou.css";
 
 export default function ThankYou() {
   const location = useLocation();
   const application = location.state?.application;
-  const submissionTracked = useRef(false);
-
-  useEffect(() => {
-    if (submissionTracked.current || typeof window.fbq !== "function") {
-      return;
-    }
-
-    window.fbq("track", "SubmitApplication");
-    submissionTracked.current = true;
-  }, []);
 
   return (
     <div className="thank-you-page">

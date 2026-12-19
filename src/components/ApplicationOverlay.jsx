@@ -190,6 +190,7 @@ export default function ApplicationOverlay({ open, onClose }) {
     // Meta Pixel tracking
     if (typeof window.fbq === "function") {
       window.fbq("track", "Lead");
+      window.fbq("track", "SubmitApplication");
     }
 
     // Redirect to separate Thank You page
